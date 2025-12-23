@@ -1,0 +1,28 @@
+from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import relationship
+
+Base = declarative_base()
+
+class Site(Base):
+    __tablename__ = "sites"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    region = Column(String, nullable=False)
+    notes = Column(String)
+
+    ups_units = relationship("UPS", back_populates="site")
+
+
+class UPS(Base):
+    __tablename__ = "ups"
+
+    id = Column(Integer, primary_key=True, index=True)
+    model = Column(String, nullable=False)
+    capacity = Column(String, nullable=False)
+    serial_number = Column(String, nullable=False)
+    status = Column(String, default="Active")
+
+    site_id = Column(Integer, ForeignKey("sites.id"))
+    site = relationship("Site", back_populates="ups_units")

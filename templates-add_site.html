@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UPS Maintenance | صيانة UPS</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h2 { margin-top: 40px; }
+        input, select { padding: 6px; margin: 5px; width: 300px; }
+        button { padding: 8px 15px; }
+    </style>
+</head>
+<body>
+
+<h1>UPS Maintenance Platform | منصة صيانة UPS</h1>
+
+<h2>Add Site | إضافة موقع</h2>
+<form method="post" action="/add-site">
+    <input name="name" placeholder="Site Name | اسم الموقع" required><br>
+    <input name="region" placeholder="Region | المنطقة" required><br>
+    <input name="notes" placeholder="Notes | ملاحظات"><br>
+    <button type="submit">Save | حفظ</button>
+</form>
+
+<h2>Add UPS | إضافة UPS</h2>
+<form method="post" action="/add-ups">
+    <select name="site_id" required>
+        <option value="">Select Site | اختر الموقع</option>
+        {% for site in sites %}
+            <option value="{{ site.id }}">{{ site.name }}</option>
+        {% endfor %}
+    </select><br>
+    <input name="model" placeholder="Model | الموديل" required><br>
+    <input name="capacity" placeholder="Capacity | السعة" required><br>
+    <input name="serial" placeholder="Serial Number | الرقم التسلسلي" required><br>
+    <button type="submit">Save | حفظ</button>
+</form>
+
+</body>
+</html>
